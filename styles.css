@@ -56,6 +56,10 @@ main { max-width: 980px; margin: 0 auto; }
 .pendant-shape { fill: #d6a93b; stroke: #c39121; stroke-width: .5; }
 .hanging-pendant { transform-box: view-box; transform-origin: center top; }
 .gift { position: absolute; top: -100px; right: -5px; width: 110px; overflow: visible; filter: drop-shadow(0 6px 5px #3b1d1390); animation: gift-float 3.8s ease-in-out infinite; cursor: pointer; pointer-events: auto; }
+@media (max-width: 699px) {
+  .hanging-stars { pointer-events: none; }
+  .gift { top: auto; right: 8px; bottom: 8px; width: 78px; }
+}
 .gift-rat { opacity: 0; transform: translateY(20px); transform-box: view-box; }
 .gift-open-lid { transform-box: view-box; transform-origin: 8px 44px; }
 .gift.peek .gift-rat { animation: rat-peek 2.4s ease-in-out both; }
@@ -91,7 +95,7 @@ main { max-width: 980px; margin: 0 auto; }
   .profile-stats { margin-top: 18px; }
   .catalog-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; }
   .product-tile { border-radius: 2px; }
-  .gift { top: -116px; right: 4px; width: 130px; }
+  .gift { top: -116px; right: 4px; bottom: auto; width: 130px; }
   .product-dialog { border-radius: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
