@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101416">
+  <meta name="description" content="Vitrine de produtos da Casa mágica.">
+  <title>Casa mágica</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="profile-header">
+    <div class="profile-topline">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="brand-copy">
+        <h1>Casa mágica</h1>
+      </div>
+      <button class="icon-button gear-button" id="openAdmin" type="button" aria-label="Adicionar produto">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 13.5 1.1.8-1.2 2.1-1.3-.5a7.6 7.6 0 0 1-1.5.9l-.2 1.4h-2.5l-.3-1.4a7.5 7.5 0 0 1-1.6-.1l-1 1-2-1.3.5-1.4a7.1 7.1 0 0 1-.8-1.5l-1.4-.2v-2.5l1.4-.3a7.5 7.5 0 0 1 .2-1.6l-1-1 1.3-2 1.4.5a7.1 7.1 0 0 1 1.5-.8l.2-1.4h2.5l.3 1.4a7.5 7.5 0 0 1 1.6.2l1-1 2 1.3-.5 1.4c.4.4.7.9.9 1.5l1.4.2v2.5l-1.5.3Z"/></svg>
+      </button>
+    </div>
+    <div class="profile-stats">
+      <div class="stat"><strong id="productCount">0</strong><span>Produtos</span></div>
+      <a class="stat contact-stat" id="whatsappLink" href="#" aria-label="WhatsApp" aria-disabled="true">
+        <span class="whatsapp-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M16 3.1A12.7 12.7 0 0 0 5 22.2L3.3 28.7l6.7-1.7A12.8 12.8 0 1 0 16 3.1Zm0 23.2c-2 0-3.9-.5-5.5-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.2 10.2 0 1 1 16 26.3Zm5.6-7.6c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.1-.4.2-.7 0a8.3 8.3 0 0 1-2.5-1.5 9.3 9.3 0 0 1-1.7-2.1c-.2-.4 0-.5.2-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6s-.7-1.8-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1.1 1-1.1 2.5 1.1 2.9 1.3 3.1a12 12 0 0 0 4.6 4.1c.6.2 1 .4 1.4.5.6.2 1.1.2 1.5.1.5-.1 1.8-.7 2.1-1.4.3-.7.3-1.2.2-1.4s-.3-.3-.6-.5Z"/></svg>
+        </span>
+      </a>
+      <div class="stat location-stat" aria-label="Atibaia - SP">
+        <span class="location-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5.3-8 11.5-8 11.5S4 15.3 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+        <span>Endereço</span>
+        <span>Atibaia - SP</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="catalog" aria-label="Produtos">
+      <div class="catalog-grid" id="catalogGrid"></div>
+      <div class="gold-decor" aria-hidden="true">
+        <svg class="hanging-stars" viewBox="0 0 190 165">
+          <g fill="none" stroke="#d6a93b" stroke-width="1.2"><path d="M25 0v82M61 0v53M98 0v77M137 0v48M166 0v75"/></g>
+          <g fill="#d6a93b" stroke="#c39121" stroke-width=".5"><path d="m25 83 3.1 8.2 8.7.4-6.8 5.4 2.3 8.5-7.3-4.7-7.3 4.7 2.3-8.5-6.8-5.4 8.7-.4z"/><circle cx="61" cy="61" r="9"/><path d="M98 78 87 99h7l-8 13h24l-8-13h7z"/><path d="m137 54 2.2 5.8 6.2.3-4.8 3.8 1.6 6-5.2-3.3-5.2 3.3 1.6-6-4.8-3.8 6.2-.3z"/><path d="m166 76 2.4 6.2 6.7.3-5.2 4.2 1.8 6.4-5.7-3.6-5.7 3.6 1.8-6.4-5.2-4.2 6.7-.3z"/></g>
+        </svg>
+        <svg class="gift" viewBox="0 0 112 112">
+          <defs><linearGradient id="giftRed" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f04a36"/><stop offset="1" stop-color="#a71619"/></linearGradient><linearGradient id="giftGold" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff0a0"/><stop offset=".5" stop-color="#e4b537"/><stop offset="1" stop-color="#a97915"/></linearGradient></defs>
+          <path fill="url(#giftRed)" d="M13 43h86v58H13z"/><path fill="#c62c26" d="M8 34h96v20H8z"/><path fill="#981d1a" d="M52 34h13v67H52z"/><path fill="#f4d46a" d="M52 35h13v66H52z"/>
+          <path d="M57 36C32 26 27 5 40 5c11 0 17 18 19 29C63 22 76 2 88 9c13 8-3 25-25 29" fill="none" stroke="url(#giftGold)" stroke-width="9" stroke-linecap="round"/><path d="M58 37C43 30 33 22 35 12M61 36c13-9 21-17 21-23" fill="none" stroke="#fff0a0" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+          <path fill="#f4d46a" d="M54 31h10v14H54z"/>
+        </svg>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="dialog product-dialog" id="productDialog">
+    <button class="dialog-close" type="button" data-close="productDialog" aria-label="Cancelar">×</button>
+    <div class="product-view" id="productView"></div>
+  </dialog>
+
+  <dialog class="dialog admin-dialog" id="passwordDialog">
+    <button class="dialog-close" type="button" data-close="passwordDialog" aria-label="Cancelar">×</button>
+    <form id="passwordForm" class="dialog-card">
+      <label class="field-label" for="adminPin">Digite a senha</label>
+      <input id="adminPin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="12" required>
+      <p class="form-error" id="pinError" aria-live="polite"></p>
+      <button class="button-primary" type="submit">Salvar</button>
+    </form>
+  </dialog>
+
+  <dialog class="dialog admin-dialog" id="adminDialog">
+    <button class="dialog-close" type="button" data-close="adminDialog" aria-label="Cancelar">×</button>
+    <section class="admin-content">
+      <h2>Casa mágica</h2>
+      <button class="button-primary add-product-button" id="newProduct" type="button">Adicionar produto</button>
+      <div class="admin-list" id="adminList"></div>
+      <form class="settings-form" id="settingsForm">
+        <label class="field-label" for="whatsappNumber">Número do WhatsApp</label>
+        <input id="whatsappNumber" type="tel" inputmode="tel" autocomplete="tel">
+        <button class="button-secondary" type="submit">Salvar</button>
+      </form>
+      <div class="backup-actions">
+        <button class="button-secondary" id="exportBackup" type="button">Backup</button>
+        <button class="button-secondary" id="importBackup" type="button">Restaurar backup</button>
+        <input id="backupFile" type="file" accept="application/json,.json" hidden>
+      </div>
+    </section>
+  </dialog>
+
+  <dialog class="dialog admin-dialog" id="editorDialog">
+    <button class="dialog-close" type="button" data-close="editorDialog" aria-label="Cancelar">×</button>
+    <form class="editor-form" id="productForm">
+      <h2 id="editorTitle">Adicionar produto</h2>
+      <label class="field-label" for="productName">Nome do produto</label>
+      <input id="productName" name="name" type="text" maxlength="100" required>
+      <label class="field-label" for="productPrice">Preço</label>
+      <input id="productPrice" name="price" type="number" min="0.01" step="0.01" inputmode="decimal" required>
+      <label class="field-label" for="productDescription">Descrição do produto</label>
+      <textarea id="productDescription" name="description" rows="4" maxlength="1000"></textarea>
+      <label class="field-label" for="productImages">Fotos do produto</label>
+      <input id="productImages" name="images" type="file" accept="image/*" multiple>
+      <span class="field-hint" id="imageHint"></span>
+      <div class="photo-preview" id="photoPreview"></div>
+      <p class="form-error" id="productError" aria-live="polite"></p>
+      <div class="form-actions">
+        <button class="button-secondary" type="button" data-close="editorDialog">Cancelar</button>
+        <button class="button-primary" type="submit">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog confirm-dialog" id="deleteDialog">
+    <div class="confirm-card">
+      <p>Excluir este produto?</p>
+      <div class="form-actions">
+        <button class="button-secondary" type="button" data-close="deleteDialog">Cancelar</button>
+        <button class="button-danger" id="confirmDelete" type="button">Excluir produto</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./catalogo.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>

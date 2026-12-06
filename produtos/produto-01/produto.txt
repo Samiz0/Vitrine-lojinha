@@ -1,0 +1,3 @@
+﻿nome=conjunto de bule bela & a fera
+preco=150
+descricao=bule da madame samovar e duas xícaras do zip

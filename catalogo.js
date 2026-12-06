@@ -1,0 +1,1 @@
+window.CASA_CATALOG = [{"id":"produto-01","name":"conjunto de bule bela \u0026 a fera","price":150,"description":"bule da madame samovar e duas xícaras do zip","createdAt":0,"images":["./produtos/produto-01/1.jpeg","./produtos/produto-01/2.jpeg","./produtos/produto-01/3.jpeg","./produtos/produto-01/4.jpeg","./produtos/produto-01/5.jpeg"]}];
