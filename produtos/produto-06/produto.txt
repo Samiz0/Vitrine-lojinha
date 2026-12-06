@@ -1,3 +1,3 @@
-﻿nome=
-preco=
-descricao=
+﻿nome=trio de entradas
+preco=50
+descricao=para receber bem os amigos em casa, seja com pastas para chuxar, ou pestiscos

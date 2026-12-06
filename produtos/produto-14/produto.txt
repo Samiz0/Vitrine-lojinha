@@ -1,3 +1,3 @@
-﻿nome=
-preco=
-descricao=
+﻿nome=copo Stanley arredondado
+preco=40
+descricao=para manter suas bebidas geladinhas

@@ -1,3 +1,3 @@
-﻿nome=
-preco=
-descricao=
+﻿nome=mini cerâmica
+preco=25
+descricao=ótimo para guardar coisinhas pequenas, ou molho

@@ -14,7 +14,9 @@
   }
 
   function formatPrice(value) {
-    return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(Number(value) || 0);
+    return new Intl.NumberFormat('pt-BR', {
+      style: 'currency', currency: 'BRL', minimumFractionDigits: 0, maximumFractionDigits: 2
+    }).format(Number(value) || 0);
   }
 
   function renderCatalog() {
@@ -24,8 +26,9 @@
       const cropX = Math.min(100, Math.max(0, Number(product.cropX) || 50));
       const cropY = Math.min(100, Math.max(0, Number(product.cropY) || 50));
       const coverZoom = Math.min(300, Math.max(100, Number(product.coverZoom) || 100)) / 100;
-      return `<button class="product-tile" type="button" data-product="${escapeHtml(product.id)}" aria-label="${escapeHtml(product.name)}">
+      return `<button class="product-tile" type="button" data-product="${escapeHtml(product.id)}">
         <img src="${escapeHtml(cover)}" alt="${escapeHtml(product.name)}" style="object-position:${cropX}% ${cropY}%;--cover-zoom:${coverZoom}" loading="lazy">
+        <span class="tile-price">${formatPrice(product.price)}</span>
         <span class="tile-shade">${escapeHtml(product.name)}</span>
       </button>`;
     }).join('');
@@ -97,6 +100,69 @@
     link.removeAttribute('aria-disabled');
   }
 
+  function configureHangingStars() {
+    const svg = document.querySelector('.hanging-stars');
+    if (!svg) return;
+    const pendants = [...svg.querySelectorAll('.hanging-pendant')].map(element => {
+      const pivot = Number(element.dataset.pivot);
+      element.style.transformOrigin = `${pivot}px 0px`;
+      return { element, pivot, angle: 0, velocity: 0 };
+    });
+    let previousX = null;
+    let frame = 0;
+    let lastTime = 0;
+    const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+    function animate(time) {
+      const dt = Math.min((time - (lastTime || time)) / 1000, 0.04);
+      lastTime = time;
+      let moving = false;
+      for (const pendant of pendants) {
+        // Spring force and air resistance make each string swing independently.
+        pendant.velocity += (-pendant.angle * 22 - pendant.velocity * 2.8) * dt;
+        pendant.angle += pendant.velocity * dt;
+        pendant.element.style.transform = `rotate(${pendant.angle}deg)`;
+        if (Math.abs(pendant.angle) > 0.03 || Math.abs(pendant.velocity) > 0.03) moving = true;
+        else {
+          pendant.angle = 0;
+          pendant.velocity = 0;
+          pendant.element.style.transform = '';
+        }
+      }
+      if (moving) frame = requestAnimationFrame(animate);
+      else { frame = 0; lastTime = 0; }
+    }
+
+    svg.addEventListener('pointermove', event => {
+      const bounds = svg.getBoundingClientRect();
+      const scale = 190 / bounds.width;
+      const x = (event.clientX - bounds.left) * scale;
+      if (previousX !== null) {
+        const movement = clamp((x - previousX) * 1.8, -45, 45);
+        for (const pendant of pendants) {
+          const distance = Math.abs(x - pendant.pivot);
+          const influence = Math.max(0, 1 - distance / 90);
+          pendant.velocity += movement * influence;
+        }
+      }
+      previousX = x;
+      if (!frame) frame = requestAnimationFrame(animate);
+    });
+    svg.addEventListener('pointerleave', () => { previousX = null; });
+  }
+
+  function configureGift() {
+    const gift = document.querySelector('.gift');
+    if (!gift) return;
+    let timeout;
+    gift.addEventListener('click', () => {
+      if (gift.classList.contains('peek')) return;
+      gift.classList.add('peek');
+      clearTimeout(timeout);
+      timeout = setTimeout(() => gift.classList.remove('peek'), 2400);
+    });
+  }
+
   grid.addEventListener('click', event => {
     const tile = event.target.closest('[data-product]');
     if (!tile) return;
@@ -109,5 +175,7 @@
   });
 
   configureWhatsapp();
+  configureHangingStars();
+  configureGift();
   renderCatalog();
 })();

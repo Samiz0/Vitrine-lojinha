@@ -1,3 +1,3 @@
-﻿nome=
-preco=
-descricao=
+﻿nome=mini pilão de madeira
+preco=15
+descricao=peça decorativa de tamanho mini mini, em madeira e muito charmoso

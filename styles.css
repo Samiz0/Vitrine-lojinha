@@ -42,18 +42,27 @@ button:focus-visible, a:focus-visible { outline: 3px solid #deb64f; outline-offs
 .location-icon svg { width: 17px; height: 17px; fill: none; stroke: var(--gold-light); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
 main { max-width: 980px; margin: 0 auto; }
-.catalog { position: relative; isolation: isolate; }
+.catalog { position: relative; z-index: 3; isolation: isolate; }
 .catalog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: #d9d5cc; }
 .product-tile { position: relative; min-width: 0; aspect-ratio: 1 / 1; overflow: hidden; padding: 0; border: 0; background: #fff; }
 .product-tile img { display: block; width: 100%; height: 100%; transform: scale(var(--cover-zoom, 1)); object-fit: cover; transition: transform .35s; }
 .product-tile:hover img { transform: scale(calc(var(--cover-zoom, 1) * 1.035)); }
+.tile-price { position: absolute; top: 6px; right: 6px; padding: 3px 5px; border-radius: 4px; color: #fff; background: #101416b8; font-size: 10px; font-weight: 600; line-height: 1.2; }
 .tile-shade { position: absolute; inset: auto 0 0; padding: 30px 9px 8px; color: #fff; background: linear-gradient(transparent, #10141691); text-align: left; font-size: 12px; font-weight: 600; opacity: 0; transition: opacity .2s; }
 .product-tile:hover .tile-shade, .product-tile:focus-visible .tile-shade { opacity: 1; }
 .gold-decor { position: absolute; z-index: 2; inset: 0 0 auto; height: 0; pointer-events: none; }
-.hanging-stars { position: absolute; top: 0; left: 0; width: min(190px, 48vw); filter: drop-shadow(0 2px 2px #7b581833); transform-origin: 25% 0; animation: ornament-sway 6s ease-in-out infinite alternate; }
-.gift { position: absolute; top: -22px; right: -5px; width: 110px; filter: drop-shadow(0 6px 5px #3b1d1390); animation: gift-float 3.8s ease-in-out infinite; }
+.hanging-stars { position: absolute; top: 0; left: 0; width: min(190px, 48vw); overflow: visible; filter: drop-shadow(0 2px 2px #7b581833); pointer-events: visiblePainted; }
+.pendant-string { fill: none; stroke: #d6a93b; stroke-width: 1.2; }
+.pendant-shape { fill: #d6a93b; stroke: #c39121; stroke-width: .5; }
+.hanging-pendant { transform-box: view-box; transform-origin: center top; }
+.gift { position: absolute; top: -100px; right: -5px; width: 110px; overflow: visible; filter: drop-shadow(0 6px 5px #3b1d1390); animation: gift-float 3.8s ease-in-out infinite; cursor: pointer; pointer-events: auto; }
+.gift-rat { opacity: 0; transform: translateY(20px); transform-box: view-box; }
+.gift-open-lid { transform-box: view-box; transform-origin: 8px 44px; }
+.gift.peek .gift-rat { animation: rat-peek 2.4s ease-in-out both; }
+.gift.peek .gift-open-lid { animation: lid-peek 2.4s ease-in-out both; }
+@keyframes rat-peek { 0%, 12% { opacity: 0; transform: translateY(20px); } 28%, 72% { opacity: 1; transform: translateY(0); } 88%, 100% { opacity: 0; transform: translateY(20px); } }
+@keyframes lid-peek { 0%, 14%, 86%, 100% { transform: rotate(0); } 28%, 72% { transform: rotate(-28deg); } }
 @keyframes gift-float { 0%, 100% { transform: translateY(0) rotate(2deg); } 50% { transform: translateY(7px) rotate(-2deg); } }
-@keyframes ornament-sway { 0% { transform: rotate(-1.3deg); } 100% { transform: rotate(1.4deg); } }
 
 .dialog { width: min(94vw, 560px); max-width: min(94vw, 560px); max-height: min(92dvh, 900px); overflow: auto; padding: 0; border: 0; border-radius: 20px; color: var(--ink); background: #fff; box-shadow: var(--shadow); }
 .dialog::backdrop { background: #080b0bd1; backdrop-filter: blur(4px); }
@@ -82,7 +91,7 @@ main { max-width: 980px; margin: 0 auto; }
   .profile-stats { margin-top: 18px; }
   .catalog-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; }
   .product-tile { border-radius: 2px; }
-  .gift { right: 4px; width: 130px; }
+  .gift { top: -116px; right: 4px; width: 130px; }
   .product-dialog { border-radius: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
